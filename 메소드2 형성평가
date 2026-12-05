@@ -1,0 +1,92 @@
+1.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        int N = s.nextInt();
+        int X = s.nextInt();
+
+        int score1 = s.nextInt();
+        int diff1 = Math.abs(X - score1);
+
+        for (int i = 1; i < N; i++) {
+            int score2 = s.nextInt();
+            int diff2 = Math.abs(X - score2);
+
+            if (diff2 < diff1) {
+                diff1 = diff2;
+                score1 = score2;
+            }
+        }
+
+        System.out.println(score1);
+        s.close();
+    }
+}
+
+2.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        int t = s.nextInt();
+        int ans = (int) Math.pow(3, t);
+
+        System.out.println(ans);
+        s.close();
+    }
+}
+
+3.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        int n = s.nextInt();
+        int max = (int) Math.sqrt(n);
+
+        for (int d = 1; d <= max; d++) {
+            if (n % d == 0) {
+                System.out.print(d + " ");
+            }
+        }
+
+        s.close();
+    }
+}
+
+4.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        int n = s.nextInt();
+        int minX = s.nextInt();
+        int maxX = minX;
+        int minY = s.nextInt();
+        int maxY = minY;
+
+        for (int i = 1; i < n; i++) {
+            int x = s.nextInt();
+            int y = s.nextInt();
+
+            minX = Math.min(minX, x);
+            maxX = Math.max(maxX, x);
+            minY = Math.min(minY, y);
+            maxY = Math.max(maxY, y);
+        }
+
+        int ans = (maxX - minX) * (maxY - minY);
+        System.out.println(ans);
+
+        s.close();
+    }
+}
