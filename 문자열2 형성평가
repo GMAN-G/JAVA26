@@ -1,0 +1,132 @@
+1.
+import java.util.Scanner;
+
+public class Main {
+    public static String afterFirst(String text, String key) {
+        int position = text.indexOf(key);
+        if (position == -1) {
+            return "";
+        }
+        return text.substring(position + key.length()); 
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        sc.nextLine();
+        for (int tc = 0; tc < t; tc++) {
+            String text = sc.nextLine();
+            String key = sc.nextLine();
+            String result = afterFirst(text, key);
+            if (result.length() == 0) System.out.println("EMPTY");
+            else System.out.println(result);
+        }
+        sc.close();
+    }
+}
+
+2.
+import java.util.Scanner;
+
+public class Main {
+    public static String trimLeading(String text, String target) {
+        while (!text.isEmpty() && text.startsWith(target)) {
+            text = text.substring(1);
+        }
+        return text;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        sc.nextLine();
+        for (int tc = 0; tc < t; tc++) {
+            String text = sc.nextLine();
+            String target = sc.nextLine();
+            String result = trimLeading(text, target);
+            if (result.length() == 0) System.out.println("EMPTY");
+            else System.out.println(result);
+        }
+        sc.close();
+    }
+}
+
+3.
+import java.util.Scanner;
+
+public class Main {
+    public static int countOccurrences(String text, String key) {
+        int count = 0;
+        int pos = 0;
+        while ((pos = text.indexOf(key, pos)) != -1) {
+            count++;
+            pos++;
+        }
+        return count;
+    }
+
+    public static int totalOccurrences(String[] words, String key) {
+        int total = 0;
+        for (String word : words) {
+            total += countOccurrences(word, key);
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        sc.nextLine();
+        for (int tc = 0; tc < t; tc++) {
+            int n = sc.nextInt();
+            sc.nextLine();
+            String[] words = new String[n];
+            for (int i = 0; i < n; i++) words[i] = sc.nextLine();
+            String key = sc.nextLine();
+            System.out.println(totalOccurrences(words, key));
+        }
+        sc.close();
+    }
+}
+
+4.
+import java.util.Scanner;
+
+public class Main {
+    public static String removeChar(String text, String target) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            String ch = text.substring(i, i + 1);
+            if (!ch.equals(target)) {
+                sb.append(ch);
+            }
+        }
+        return sb.toString();
+    }
+
+    public static boolean isPalindromeAfterRemoval(String text, String target) {
+        String cleaned = removeChar(text, target);
+        int left = 0;
+        int right = cleaned.length() - 1;
+        while (left < right) {
+            if (cleaned.charAt(left) != cleaned.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        sc.nextLine();
+        for (int tc = 0; tc < t; tc++) {
+            String text = sc.nextLine();
+            String target = sc.nextLine();
+            System.out.println(isPalindromeAfterRemoval(text, target));
+        }
+        sc.close();
+    }
+}
