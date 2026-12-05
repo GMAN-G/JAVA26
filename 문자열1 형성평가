@@ -1,0 +1,124 @@
+1.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        char a = s.next().charAt(0);
+        char b = s.next().charAt(0);
+
+        System.out.println((a + b) + " " + Math.abs(a - b));
+
+        s.close();
+    }
+}
+
+2.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        String w = s.next();
+        System.out.println(w.substring(0, 5));
+
+        s.close();
+    }
+}
+
+3.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        String str = s.nextLine();
+
+        for (int i = 0; i < str.length(); i++) {
+            char c = str.charAt(i);
+            if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) {
+                System.out.print(Character.toLowerCase(c));
+            }
+        }
+
+        s.close();
+    }
+}
+
+4.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        String w = s.next();
+        char c = s.next().charAt(0);
+
+        int idx = w.indexOf(c);
+
+        if (idx == -1) {
+            System.out.println("No");
+        } else {
+            System.out.println(idx);
+        }
+
+        s.close();
+    }
+}
+
+5.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        String a = s.next();
+        String b = s.next();
+
+        System.out.println(Math.max(a.length(), b.length()));
+
+        s.close();
+    }
+}
+
+6.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        StringBuilder sb = new StringBuilder(s.next());
+
+        while (sb.length() > 1) {
+            int p = s.nextInt();
+            int idx = (p >= sb.length()) ? sb.length() - 1 : p - 1;
+            sb.deleteCharAt(idx);
+            System.out.println(sb);
+        }
+
+        s.close();
+    }
+}
+
+7.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        String[] w = s.nextLine().trim().split("\\s+");
+
+        for (int i = 0; i < w.length; i++) {
+            System.out.println((i + 1) + ". " + w[i]);
+        }
+
+        s.close();
+    }
+}
